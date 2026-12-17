@@ -42,10 +42,8 @@ A book promotion app built with **Laravel 13** (API + Sanctum auth) and **Vue 3*
    DB_DATABASE=cravebooks
    DB_USERNAME=root
    DB_PASSWORD=
-
-   MAIL_MAILER=log
    ```
-   With `MAIL_MAILER=log`, admin reply emails are written to `storage/logs/laravel.log`, so no mail setup is needed. To use a real inbox, put your own SMTP credentials (for example from Mailtrap) in `.env` and run `php artisan config:clear`.
+   Mail settings are covered in the **Email Setup** section below. They are required for the admin reply feature.
 
 3. **Run migrations and seeders**
    ```bash
@@ -64,6 +62,24 @@ A book promotion app built with **Laravel 13** (API + Sanctum auth) and **Vue 3*
    npm run dev
    ```
    Open `http://127.0.0.1:8000`.
+
+## Email Setup (required for admin replies)
+
+When an admin replies to a contact inquiry, the reply is emailed to the user through SMTP. Create a free [Mailtrap](https://mailtrap.io) account, open your Email Testing inbox, and copy its SMTP credentials into `.env`:
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your_mailtrap_username
+MAIL_PASSWORD=your_mailtrap_password
+MAIL_FROM_ADDRESS="hello@example.com"
+MAIL_FROM_NAME="CraveBooks"
+```
+
+Then run `php artisan config:clear`. Sent replies appear in your Mailtrap inbox.
+
+Quick check without SMTP: set `MAIL_MAILER=log` and the email content is written to `storage/logs/laravel.log` instead of being sent.
 
 ## Login Details
 
